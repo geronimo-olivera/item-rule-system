@@ -1,0 +1,33 @@
+Item Rule System
+Copyright (c) 2026 Geronimo Olivera. All rights reserved.
+
+This software, including its source code, metadata and documentation (the "Software"), is proprietary.
+
+1. Use of the package. You may install the Item Rule System managed package in your Salesforce orgs and use it
+   free of charge, for any lawful purpose, including commercial use within your organization.
+
+2. Restrictions. Except as allowed in section 1, you may not, in whole or in part:
+   a. copy, modify, adapt, translate or create derivative works of the Software;
+   b. decompile, reverse engineer or otherwise attempt to obtain its source code;
+   c. sell, sublicense, rent, lease, distribute or publish the Software, or offer it as part of another product
+      or service;
+   d. remove or change any copyright notice or this license.
+
+3. Source code. Access to the source code, when given, is for reviewing or maintaining the Software on behalf of
+   the copyright holder only, and grants no other right.
+
+4. Ownership. The Software is licensed, not sold. The copyright holder keeps all rights, title and interest in
+   it. Any right not expressly granted here is reserved.
+
+5. No warranty. The Software is provided "as is", without warranty of any kind, express or implied, including
+   the warranties of merchantability, fitness for a particular purpose and non-infringement.
+
+6. Limitation of liability. In no event shall the copyright holder be liable for any claim, damages or other
+   liability, including loss of data or profits, arising from or in connection with the Software or its use,
+   whether in contract, tort or otherwise.
+
+7. Termination. This license ends automatically if you break any of its terms. When it ends, you must stop using
+   the Software and uninstall it.
+
+8. Changes. The copyright holder may offer new versions of the Software under different terms. Each version is
+   governed by the license included with it.

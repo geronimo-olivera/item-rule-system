@@ -1,0 +1,23 @@
+name: Suggest an idea
+description: A new feature or an improvement to the Item Rule System.
+labels: [enhancement]
+body:
+    - type: textarea
+      id: problem
+      attributes:
+          label: What you're trying to do
+          description: The process or problem you'd like the Item Rule System to help with.
+      validations:
+          required: true
+    - type: textarea
+      id: idea
+      attributes:
+          label: Your idea
+          description: How you imagine it working.
+      validations:
+          required: true
+    - type: textarea
+      id: today
+      attributes:
+          label: How you handle it today
+          description: Optional. Any workaround you use now.

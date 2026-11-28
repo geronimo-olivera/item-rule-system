@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+    - name: Report a security vulnerability
+      url: https://github.com/geronimo-olivera/item-rule-system/security/advisories/new
+      about: Report it privately, never in a public issue.
+    - name: Documentation
+      url: https://geronimo-olivera.github.io/item-rule-system/
+      about: Installation, administrator and user guides.

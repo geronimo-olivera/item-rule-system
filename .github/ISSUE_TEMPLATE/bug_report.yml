@@ -1,0 +1,59 @@
+name: Report a problem
+description: Something in the Item Rule System doesn't work as the documentation says.
+labels: [bug]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Thanks for reporting it. Please don't include customer data, names, emails or anything private: this issue is public.
+              To report a security vulnerability, use the Security tab instead.
+    - type: input
+      id: version
+      attributes:
+          label: Package version
+          description: Setup → Installed Packages → Item Rule System → Version Number.
+          placeholder: "1.0.0"
+      validations:
+          required: true
+    - type: dropdown
+      id: edition
+      attributes:
+          label: Salesforce edition
+          options:
+              - Enterprise
+              - Unlimited
+              - Performance
+              - Developer Edition
+              - Sandbox
+              - Scratch org
+              - Other
+      validations:
+          required: true
+    - type: textarea
+      id: what
+      attributes:
+          label: What happened
+          description: What you did, what you expected, and what happened instead.
+      validations:
+          required: true
+    - type: textarea
+      id: steps
+      attributes:
+          label: Steps to reproduce
+          placeholder: |
+              1. Create a rule on Opportunity with Trigger Value Qualification
+              2. Move an Opportunity to Qualification
+              3. ...
+      validations:
+          required: true
+    - type: input
+      id: reference
+      attributes:
+          label: Error reference
+          description: If an error showed a reference, paste it. Your administrator finds the details under that reference in the Item Rule Logs tab.
+    - type: textarea
+      id: log
+      attributes:
+          label: Log details
+          description: Optional. The Message and Source of the Item Rule Log, without customer data.
+          render: text
