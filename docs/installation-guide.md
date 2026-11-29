@@ -5,7 +5,7 @@ For the Salesforce administrator who installs the package. It takes about 30 min
 ## Before you install
 
 - **Editions:** Enterprise, Unlimited, Performance and Developer Edition. Lightning Experience is required.
-- **Who installs:** a System Administrator. The installer gets the **Item Rule Administrator** permission set automatically.
+- **Who installs:** a System Administrator. After installing, assign yourself the **Item Rule Administrator** permission set (step 2) to open the Item Rule Setup.
 - **Language:** the package is in English and Spanish. To use Spanish, users set their language to Español; if your org translates its own metadata, keep **Translation Workbench** on (Setup → Translation Language Settings).
 
 ## 1. Install the package

@@ -17,5 +17,4 @@ First version, to be released as 1.0.0.
 - **Item Rule Setup**: object settings, defaults, Items retention, emails and notifications, the daily job, logs, due dates and a health check.
 - **Public Apex API**: `ItemRules.createItems` for triggers and the **Create Items From Item Rules** Flow action.
 - **Permission sets** Item Rule Administrator, Contributor, Read Only and Bypass Validation.
-- **Post-install script** that gives the installer Item Rule Administrator.
 - **Spanish translation** of every label, object, field and picklist value.
