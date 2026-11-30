@@ -5,13 +5,13 @@ For the Salesforce administrator who installs the package. It takes about 30 min
 ## Before you install
 
 - **Editions:** Enterprise, Unlimited, Performance and Developer Edition. Lightning Experience is required.
-- **Who installs:** a System Administrator. After installing, assign yourself the **Item Rule Administrator** permission set (step 2) to open the Item Rule Setup.
+- **Who installs:** a System Administrator. After installing, assign yourself the **Item Rule Administrator** permission set (step 2): without it you can't open the Item Rule Setup or change rules, even as System Administrator.
 - **Language:** the package is in English and Spanish. To use Spanish, users set their language to Español; if your org translates its own metadata, keep **Translation Workbench** on (Setup → Translation Language Settings).
 
 ## 1. Install the package
 
 1. Open the installation link you received.
-2. Choose **Install for Admins Only**. Access is given later with permission sets, not profiles.
+2. Choose **Install for Admins Only**. Access is given later with permission sets, not profiles: even a System Administrator can't use the Item Rule System until you assign them one.
 3. Approve the package and wait for the confirmation email.
 
 ## 2. Give access
@@ -24,7 +24,7 @@ Assign one permission set per user (Setup → Users → the user → Permission 
 | **Item Rule Contributor** | People who work or review Items: they change the status, comments and files of the Items assigned to them or to their queues. |
 | **Item Rule Read Only** | People who only need to see Items. |
 
-Users without one of them can still save records: the package creates the Items for them anyway.
+Nothing is assigned automatically: a user without one of them, System Administrators included, can't open the app, change rules or work Items. They can still save records: the package creates the Items for them anyway. Rules can only assign Items to users with Item Rule Contributor or Item Rule Administrator.
 
 Integration users and data loads that change Items need **Item Rule Administrator**, plus **Item Rule Bypass Validation** to skip the status rules during migrations.
 

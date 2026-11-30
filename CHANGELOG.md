@@ -16,5 +16,6 @@ First version, to be released as 1.0.0.
 - **My Items**, the **Items** component of the record page, the Item page, and **Mass Actions** for administrators.
 - **Item Rule Setup**: object settings, defaults, Items retention, emails and notifications, the daily job, logs, due dates and a health check.
 - **Public Apex API**: `ItemRules.createItems` for triggers and the **Create Items From Item Rules** Flow action.
-- **Permission sets** Item Rule Administrator, Contributor, Read Only and Bypass Validation.
+- **Permission sets** Item Rule Administrator, Contributor, Read Only and Bypass Validation, assigned by hand: they are the only source of access. The package has no custom permissions, so installing it gives the System Administrator profile no way into the Item Rule System; without a permission set, even a System Administrator can't use the app or change rules, object settings or Items from any channel.
+- **Health check** of Items assigned to users who can't work them and of objects without a trigger or Flow.
 - **Spanish translation** of every label, object, field and picklist value.
