@@ -24,7 +24,7 @@ Assign one permission set per user (Setup → Users → the user → Permission 
 | **Item Rule Contributor** | People who work or review Items: they change the status, comments and files of the Items assigned to them or to their queues. |
 | **Item Rule Read Only** | People who only need to see Items. |
 
-Nothing is assigned automatically: a user without one of them, System Administrators included, can't open the app, change rules or work Items. They can still save records: the package creates the Items for them anyway. Rules can only assign Items to users with Item Rule Contributor or Item Rule Administrator.
+Nothing is assigned automatically: a user without one of them, System Administrators included, can't use the app (its screens show that they have no access), change rules or work Items. They can still save records: the package creates the Items for them anyway. Rules can only assign Items to users with Item Rule Contributor or Item Rule Administrator.
 
 Integration users and data loads that change Items need **Item Rule Administrator**, plus **Item Rule Bypass Validation** to skip the status rules during migrations. Item Rule Bypass Validation opens no screen by itself, but whoever has it can change rules, settings and Items as far as their profile allows: give it only for the load and remove it afterwards.
 

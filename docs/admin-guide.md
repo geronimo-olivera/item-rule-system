@@ -40,6 +40,10 @@ The **Status** column warns when a setting no longer matches the object, for exa
 
 Each criterion compares a field of the record with a value. Operators depend on the field type: equals, contains, greater than, is empty, relative dates such as *This month* or *Last N days*, and more. By default every criterion must match; check **Use Custom Conditions** to combine them, for example `1 AND (2 OR 3)`.
 
+A criterion can also read a field of a related record, one level up. In the **Field** list, each lookup is followed by an option such as **Account fields ›**: choose it to list the Account's fields, then pick one, for example **Account › Industry**. **‹ Back to the fields of the object** returns to the record's own fields. Owner and lookups that can point to several objects (such as *Related To*) can't be opened: compare Owner by the Id of a user or a queue. The related record is read when the record reaches the Trigger Value; if the related record changes later, the rule isn't checked again.
+
+If a field used by a criterion is later deleted, renamed or changes type (also a lookup that is renamed or points to another object), the criterion stops matching and the rule stops creating Items. The **Health Check** lists it under **Criteria fields**, and the rule shows the criterion in red: open the rule and choose another field.
+
 Click **Test Rule** to see how many records at the Trigger Value match right now. Nothing is saved or created.
 
 ### Assignment and review
@@ -102,7 +106,7 @@ Only the assignee, the reviewer and Item Rule Administrators change an Item, fro
 
 | Symptom | Check |
 |---|---|
-| No Items are created | The Object Setting is Active and its Status is OK; the rule is Active and has criteria; the object has the Flow or the trigger; **Test Rule** shows the record matches. |
+| No Items are created | The Object Setting is Active and its Status is OK; the rule is Active and has criteria; the object has the Flow or the trigger; **Health Check** shows no criteria on fields that no longer exist; **Test Rule** shows the record matches. |
 | Emails don't arrive | Health Check: deliverability, Org-Wide Email Address, verified domain, DKIM. Salesforce notifications (the bell) work regardless. |
 | No reminders or digests | Health Check: the daily job is scheduled and its owner is active. Use **Run Now** to test. |
 | A user can't change an Item | They must be its assignee, reviewer or an Item Rule Administrator, with the Contributor or Admin permission set. |
