@@ -9,12 +9,12 @@ First version, to be released as 1.0.0.
 ### Added
 
 - **Item Rules**: create checklist Items when a record of any object reaches a value of a picklist or text field, for records that meet criteria combined with AND, OR, NOT and parentheses. Test Rule, Clone and Apply To Existing Records.
-- **Assignment and review**: Items worked by the record owner, a user or a queue, with an optional reviewer; Change Assignment; Items that follow the record owner.
+- **Assignment and review**: Items worked by the record owner, a user or a queue, with an optional reviewer who is never the user who sent the Item for review; Change Assignment; Items that follow the record owner.
 - **Stage blocking**: open Items can keep their record at its value, with values that are always allowed.
 - **Due dates**: from the Item's creation or a date field of the record, in calendar or business days.
 - **Notifications**: email and Salesforce notifications on assignment and status changes, reminders, overdue notices, escalations and a daily digest.
 - **My Items**, the **Items** component of the record page, the Item page, and **Mass Actions** for administrators.
-- **Item Rule Setup**: object settings, defaults, Items retention, emails and notifications, the daily job, logs, due dates and a health check.
+- **Item Rule Setup**: object settings, defaults, Items retention, emails and notifications, the daily job (scheduled or Run Now, one run at a time), logs, due dates and a health check.
 - **Public Apex API**: `ItemRules.createItems` for triggers and the **Create Items From Item Rules** Flow action.
 - **Permission sets** Item Rule Administrator, Contributor, Read Only and Bypass Validation, assigned by hand: they are the only source of access. The package has no custom permissions, so installing it gives the System Administrator profile no way into the Item Rule System; without a permission set, even a System Administrator can't use the app or change rules, object settings or Items from any channel.
 - **Health check** of Items assigned to users who can't work them and of objects without a trigger or Flow.

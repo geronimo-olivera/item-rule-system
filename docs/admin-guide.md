@@ -1,6 +1,6 @@
 # Item Rule System — Administrator Guide
 
-For Item Rule Administrators: how rules work, how to set them up and how to keep the system healthy. Installing is covered in the [Installation Guide](installation-guide.md).
+For Item Rule Administrators: how rules work, how to set them up and how to keep the system healthy. Installing, and the checklist of what to set up after installing or upgrading, are in the [Installation Guide](installation-guide.md).
 
 ## How it works
 
@@ -9,6 +9,22 @@ For Item Rule Administrators: how rules work, how to set them up and how to keep
 3. People work the Items from the record page or **My Items**. A rule can keep the record from moving on until its Items are done.
 
 Items are created for whoever saves the record, even users without an Item Rule permission set. The same rule never creates the same Item twice for a record.
+
+**Example.** An Object Setting for Opportunity uses the Stage field. A rule says: when the Stage changes to *Qualification* and the Amount is 10,000 or more, create *Confirm budget*, assigned to the Opportunity owner, due in 5 days, reviewed by the sales manager. A rep moves a 25,000 Opportunity to Qualification: the Item appears on the Opportunity and in the rep's **My Items**, and the rep gets a notification. When the rep finishes, they send it to **In Review**, and the manager completes it.
+
+### Words used in this guide
+
+| Word | Meaning |
+|---|---|
+| **Item** | One task of the checklist of a record, such as *Upload signed NDA*. |
+| **Item Rule** | The instruction that creates an Item: on which object, at which value, for which records, for whom. |
+| **Object Setting** | Turns rules on for an object (Opportunity, Case, a custom object…) and says which field starts them. |
+| **Trigger Field / Trigger Value** | The field that marks the steps of a record (such as Stage) and the step at which a rule runs (such as *Qualification*). |
+| **Criteria** | Conditions the record must meet for the rule to create the Item, such as *Amount ≥ 10,000*. |
+| **Assignee** | Who works the Item: a user, or the members of a **queue** (a group of users in Salesforce). |
+| **Reviewer** | Optional. Who approves the Item once the assignee sends it to In Review. |
+| **Permission set** | What gives each person access to the Item Rule System. Assigned by an administrator in Setup. |
+| **Flow / trigger** | Salesforce automation that runs when a record is saved. One of them tells the Item Rule System to check the rules (see the [Installation Guide](installation-guide.md)). |
 
 ## Object Settings
 
@@ -49,7 +65,7 @@ Click **Test Rule** to see how many records at the Trigger Value match right now
 ### Assignment and review
 
 - **Assign To**: the record owner (the Item follows the record if its owner changes), a user or a queue.
-- **Reviewer**: no review, the record owner, a user or a queue. With a reviewer, the assignee sends the Item to **In Review**, and only the reviewer completes it, declines it or sends it back.
+- **Reviewer**: no review, the record owner, a user or a queue. With a reviewer, the assignee sends the Item to **In Review**, and only the reviewer completes it, declines it or sends it back (see [Working with Items](#working-with-items)).
 
 ### Due date
 
@@ -64,6 +80,8 @@ Click **Test Rule** to see how many records at the Trigger Value match right now
 - **Reminder Days Before Due Date**, then an overdue notice.
 - **Escalate After Days Overdue**: tells the assignee's manager, a user or a queue, once.
 
+Who is told: the assignee (or every active member of the assigned queue), the record owner if **Also Notify the Record Owner** is checked, and, when the Item is sent for review, the reviewer, except whoever sent it. Whoever made a change isn't told about their own change, and inactive users are never told.
+
 ### Rule actions
 
 - **Clone**: copies the rule and its criteria, inactive.
@@ -72,15 +90,28 @@ Click **Test Rule** to see how many records at the Trigger Value match right now
 
 ## Working with Items
 
+**Items without a reviewer:**
+
 | From | Can move to |
 |---|---|
 | New | In Progress, In Review, Completed, Canceled, Declined |
 | In Progress | In Review, Completed, Canceled, Declined |
 | In Review | Completed, Canceled, Declined |
 | Canceled | In Progress |
-| Completed, Declined | Final |
+| Completed, Declined | Nothing: they are final |
 
-With a reviewer, only the reviewer moves an Item out of In Review. Canceled and Declined need a reason. Files of closed Items can't be deleted.
+**Items with a reviewer:**
+
+| From | The assignee can move it to | Only the reviewer can move it to |
+|---|---|---|
+| New | In Progress, In Review, Canceled | |
+| In Progress | In Review, Canceled | |
+| In Review | Canceled | Completed, Declined, back to In Progress |
+| Canceled | In Progress | |
+
+Nobody approves their own work: whoever sends an Item to In Review (shown in **Sent To Review By**) can't complete, decline or send it back, even if they are the reviewer or a member of the reviewing queue. Another member of the queue decides, or an Item Rule Administrator changes the reviewer with **Change Assignment**.
+
+Canceled and Declined need a reason. Files of closed Items can't be deleted.
 
 Only the assignee, the reviewer and Item Rule Administrators change an Item, from any screen or tool. The record owner can see it.
 
@@ -96,7 +127,7 @@ Only the assignee, the reviewer and Item Rule Administrators change an Item, fro
 | Defaults | What new rules and new manual Items start with. |
 | Items | Deleting closed Items after some days (off by default), hiding Canceled and Declined Items, the "due soon" mark. |
 | Emails and Notifications | Sender address, email template, pausing all notifications or only emails. |
-| Daily Job | Schedule, Run Now, and a summary of the last 7 runs. |
+| Daily Job | Schedule, Run Now, and a summary of the last 7 runs. Only one run goes at a time: while one is going, Run Now asks you to try again in a few minutes. |
 | Logs | How long logs are kept and which levels are saved. |
 | Due Dates | The business hours of business-day due dates. |
 | Mass Actions | See above. |
@@ -110,4 +141,5 @@ Only the assignee, the reviewer and Item Rule Administrators change an Item, fro
 | Emails don't arrive | Health Check: deliverability, Org-Wide Email Address, verified domain, DKIM. Salesforce notifications (the bell) work regardless. |
 | No reminders or digests | Health Check: the daily job is scheduled and its owner is active. Use **Run Now** to test. |
 | A user can't change an Item | They must be its assignee, reviewer or an Item Rule Administrator, with the Contributor or Admin permission set. |
+| A reviewer can't complete an Item In Review | They sent it for review themselves (**Sent To Review By**). Another reviewer decides, or change the reviewer with Change Assignment. |
 | An error message with a reference | Open **Item Rule Logs** and search the reference: the log has the details. |
