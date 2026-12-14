@@ -138,8 +138,10 @@ Only the assignee, the reviewer and Item Rule Administrators change an Item, fro
 | Symptom | Check |
 |---|---|
 | No Items are created | The Object Setting is Active and its Status is OK; the rule is Active and has criteria; the object has the Flow or the trigger; **Health Check** shows no criteria on fields that no longer exist; **Test Rule** shows the record matches. |
-| Emails don't arrive | Health Check: deliverability, Org-Wide Email Address, verified domain, DKIM. Salesforce notifications (the bell) work regardless. |
+| Emails don't arrive | Health Check: deliverability, Org-Wide Email Address, verified domain, DKIM. Setup → **Email Log Files** shows what each receiver answered: Gmail and Outlook reject mail without DKIM (for example `550-5.7.30 ... DKIM authentication didn't pass`). Salesforce notifications (the bell) work regardless. |
 | No reminders or digests | Health Check: the daily job is scheduled and its owner is active. Use **Run Now** to test. |
 | A user can't change an Item | They must be its assignee, reviewer or an Item Rule Administrator, with the Contributor or Admin permission set. |
 | A reviewer can't complete an Item In Review | They sent it for review themselves (**Sent To Review By**). Another reviewer decides, or change the reviewer with Change Assignment. |
+| Overdue Items of a queue are never escalated | The rule escalates to the **Manager of the Assignee**, and a queue has no manager (the rule editor warns about it). Escalate to a user or a queue instead. |
+| A very large Apex update fails with a CPU limit | One Apex `update` of more than about 2,000 records that enter a value with several rules can reach the 10-second CPU limit. Split it, or load with Data Loader, which saves 200 records at a time. |
 | An error message with a reference | Open **Item Rule Logs** and search the reference: the log has the details. |

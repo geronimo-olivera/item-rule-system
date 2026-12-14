@@ -8,7 +8,7 @@ First version, to be released as 1.0.0.
 
 ### Added
 
-- **Item Rules**: create checklist Items when a record of any object reaches a value of a picklist or text field, for records that meet criteria combined with AND, OR, NOT and parentheses. Test Rule, Clone and Apply To Existing Records.
+- **Item Rules**: create checklist Items when a record of any object reaches a value of a picklist or text field, for records that meet criteria combined with AND, OR, NOT and parentheses. Test Rule, Clone and Apply To Existing Records. The editor warns when a rule of a queue escalates to a manager, which a queue doesn't have.
 - **Assignment and review**: Items worked by the record owner, a user or a queue, with an optional reviewer who is never the user who sent the Item for review; Change Assignment; Items that follow the record owner.
 - **Stage blocking**: open Items can keep their record at its value, with values that are always allowed.
 - **Due dates**: from the Item's creation or a date field of the record, in calendar or business days.
