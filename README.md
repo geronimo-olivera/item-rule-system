@@ -28,6 +28,13 @@ Then follow the [Installation Guide](docs/installation-guide.md). Every version 
 
 Requirements: Enterprise, Unlimited, Performance or Developer Edition, with Lightning Experience.
 
+## What's next
+
+- **1.1.0 — Item dependencies:** an Item can depend on other Items and wait until they're done.
+- **1.2.0 — Field conditions:** keep a record at its step until its data meets conditions, such as a filled-in field or a related record that exists.
+
+Plans, not commitments: see the [release notes](CHANGELOG.md).
+
 ## Documentation
 
 - [Installation Guide](docs/installation-guide.md), for the Salesforce administrator: install, give access, set up the first object, check that it works, upgrade and uninstall.
