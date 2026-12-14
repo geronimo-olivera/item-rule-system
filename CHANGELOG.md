@@ -4,7 +4,9 @@ All notable changes to the Item Rule System are listed here. The format follows 
 
 ## [Unreleased]
 
-First version, to be released as 1.0.0.
+## [1.0.0] - 2026-12-14
+
+First version. Package version Id `04tfj000000sYXlAAM`.
 
 ### Added
 

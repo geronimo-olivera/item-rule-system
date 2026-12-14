@@ -12,7 +12,7 @@ title: Item Rule System
 
 ## Install
 
-The installation link of each version is published in [Releases](https://github.com/geronimo-olivera/item-rule-system/releases).
+Latest version: **1.0.0**. [Install in production or a Developer Edition](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000sYXlAAM) · [Install in a sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000sYXlAAM). Every version is in [Releases](https://github.com/geronimo-olivera/item-rule-system/releases), and what changed in each one in the [release notes](https://github.com/geronimo-olivera/item-rule-system/blob/main/CHANGELOG.md).
 
 ## Help
 

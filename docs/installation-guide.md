@@ -18,7 +18,7 @@ In short, you will:
 
 ## 1. Install the package
 
-1. Open the installation link you received.
+1. Open the installation link of the latest version: [production or Developer Edition](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000sYXlAAM), or [sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000sYXlAAM). Every version is listed in [Releases](https://github.com/geronimo-olivera/item-rule-system/releases). Log in as a System Administrator of the org.
 2. Choose **Install for Admins Only**. Access is given later with permission sets, not profiles: even a System Administrator can't use the Item Rule System until you assign them one.
 3. Approve the package and wait for the confirmation email.
 

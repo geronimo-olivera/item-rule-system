@@ -19,7 +19,12 @@ It works on any object, standard or custom, with no code. It's a free managed pa
 
 ## Install
 
-The first version is being prepared. Its installation link will be published here and in [Releases](../../releases).
+Latest version: **1.0.0** ([release notes](CHANGELOG.md)).
+
+- Production or Developer Edition: [install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000sYXlAAM)
+- Sandbox: [install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000sYXlAAM)
+
+Then follow the [Installation Guide](docs/installation-guide.md). Every version and its links are in [Releases](../../releases).
 
 Requirements: Enterprise, Unlimited, Performance or Developer Edition, with Lightning Experience.
 
