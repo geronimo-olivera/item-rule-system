@@ -6,9 +6,9 @@ title: Item Rule System
 
 ## Guides
 
-- [Installation Guide](installation-guide.md): install, give access, set up the first object.
-- [Administrator Guide](admin-guide.md): rules, assignment, notifications, Item Rule Setup, troubleshooting.
-- [User Guide](user-guide.md): working your Items.
+- [Installation Guide](installation-guide.md), for the Salesforce administrator: install, give access, set up the first object, check that it works, upgrade and uninstall.
+- [Administrator Guide](admin-guide.md): rules, assignment and review, notifications, worked examples, what happens in each situation, Item Rule Setup and troubleshooting.
+- [User Guide](user-guide.md), for the people who do the work: finding and working your Items, reviews, notifications, common questions.
 
 ## Install
 

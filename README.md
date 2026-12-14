@@ -4,6 +4,8 @@
 
 It works on any object, standard or custom, with no code. It's a free managed package for Salesforce, in English and Spanish.
 
+**An example.** An administrator sets up a rule: *when an Opportunity of 50,000 or more reaches Qualification, create "Upload signed NDA", assigned to the Opportunity owner, reviewed by the Legal team, due a week before the Close Date*. A rep moves a deal to Qualification: the task appears on the Opportunity and in the rep's **My Items**, with a notification. The rep uploads the NDA and sends it for review; someone from Legal approves it. Until then, the deal can't move to the next stage, and if it's late, the rep gets a reminder and their manager is told.
+
 ## What it does
 
 - **Rules without code.** Choose the object, the field and value that start the rule, the criteria (combined with AND, OR, NOT), and the Item to create. **Test Rule** shows which records match before you save.
@@ -23,9 +25,9 @@ Requirements: Enterprise, Unlimited, Performance or Developer Edition, with Ligh
 
 ## Documentation
 
-- [Installation Guide](docs/installation-guide.md): install, give access, set up the first object.
-- [Administrator Guide](docs/admin-guide.md): rules, assignment, notifications, Item Rule Setup, troubleshooting.
-- [User Guide](docs/user-guide.md): working your Items.
+- [Installation Guide](docs/installation-guide.md), for the Salesforce administrator: install, give access, set up the first object, check that it works, upgrade and uninstall.
+- [Administrator Guide](docs/admin-guide.md): rules, assignment and review, notifications, eight worked examples, what happens in each situation, Item Rule Setup and troubleshooting.
+- [User Guide](docs/user-guide.md), for the people who do the work: finding and working your Items, reviews, notifications, common questions. No technical knowledge needed.
 - [Release notes](CHANGELOG.md)
 
 ## Report a problem or suggest an idea

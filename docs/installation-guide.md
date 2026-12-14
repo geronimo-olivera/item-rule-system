@@ -53,25 +53,50 @@ Example with Opportunity and its Stage:
 
 1. **Item Rule Setup → Object Settings → New**: choose **Opportunity** and the **Stage** field. Check **Evaluate On Insert** if Opportunities can be created at a stage that has rules.
 2. **Run the rules when the record is saved.** Salesforce needs a small piece of automation on the object that tells the Item Rule System "this record was saved, check the rules". Choose one:
-   - **Flow (no code):** create a record-triggered Flow on Opportunity, after save, on create and update, with no entry conditions. Add the **Create Items From Item Rules** action with:
-     - Record Id: `{!$Record.Id}`
-     - Previous Value: `{!$Record__Prior.StageName}`
-     - Is New Record: a formula resource with `ISNEW()`
+   - **Flow (no code).** In Setup → Flows → **New Flow**:
+     1. Choose **Record-Triggered Flow**. Object: **Opportunity**. Trigger: **A record is created or updated**. Entry conditions: **None**. Optimize for: **Actions and Related Records** (after save).
+     2. In **Toolbox → New Resource**, create a **Formula** named `IsNewRecord`, data type **Boolean**, formula `ISNEW()`.
+     3. Add an **Action** element: search **Create Items From Item Rules** and set:
+        - Record Id: `{!$Record.Id}`
+        - Previous Value: `{!$Record__Prior.StageName}` (for another object, its trigger field)
+        - Is New Record: `{!IsNewRecord}`
+     4. After the action, add a **Decision** named *Is Blocked*, with an outcome where the action's **Blocked Message** *Is Null* **False**.
+     5. On that outcome, add a **Custom Error** element whose message is the action's **Blocked Message**. It stops the save and shows the user which Items keep the record at its stage.
+     6. Save, name it (for example *Item Rules - Opportunity*) and **Activate** it.
+   - **Apex trigger** (if your developers prefer code, or already have a trigger on the object). It does the same as the Flow, including stopping the save of a blocked record:
 
-     Add a Decision on the action's **Blocked Message**: when it has a value, a **Custom Error** element shows it and stops the save.
-   - **Apex trigger** (if your developers already have one on the object): in an after insert and after update trigger, call `irsys.ItemRules.createItems(Trigger.new, Trigger.oldMap);`.
+     ```apex
+     trigger OpportunityItemRules on Opportunity (after insert, after update) {
+         irsys.ItemRules.createItems(Trigger.new, Trigger.oldMap);
+     }
+     ```
 
-   Use one of them per object, not both.
+     In an existing trigger, add the same line to its after insert and after update handling.
+
+   Use one of them per object, not both: each would check the record.
 3. **Show the Items on the record page:** in Lightning App Builder, add a tab to the Opportunity page and drag the **Item Rule Items** component into it.
 4. **Optional, related list:** create a lookup field on **Item** to Opportunity, choose it as the **Item Lookup Field** of the setting, and add the Items related list to the page layout.
 
 ## 5. Create a rule and try it
 
-1. **Item Rules → New**: name it, choose Opportunity, the Trigger Value (for example *Qualification*), the Item Name, who works it and at least one criterion.
+1. **Item Rules → New**: name it, choose Opportunity, the Trigger Value (for example *Qualification*), the Item Name, who works it and at least one criterion (for example *Amount greater or equal 10,000*). Check **Active**.
 2. Click **Test Rule** to see which records match, without creating anything.
-3. Save, move an Opportunity to Qualification, and open its Items tab.
+3. Save, move an Opportunity that meets the criteria to Qualification, and open its Items tab: the Item is there.
 
 To create the Items of records that were already at that stage, open the rule and click **Apply To Existing Records**.
+
+The [Administrator Guide](admin-guide.md#examples) has more examples: reviews, required documents, stage blocking, teams, escalations and daily digests.
+
+### Check that everything works
+
+| Check | How | Expected |
+|---|---|---|
+| Items are created | Move a matching record to the Trigger Value. | The Item shows on the record and in the assignee's **My Items**. |
+| The stage is blocked | With a rule that has **Blocks Stage Change**, try to move the record on while its Item is open. | The save fails with a message naming the Item. |
+| Notifications | Set the rule to notify on Assigned, and have another user move a record (you aren't told about your own changes). | The assignee gets the bell notification and, with email on, the email. |
+| Emails are delivered | Setup → **Email Log Files** → request a log of the last hour. | Each email shows as delivered. A rejection says why, for example missing DKIM. |
+| The daily job | Item Rule Setup → Daily Job → **Run Now**, then refresh. | A new line in **Recent Runs** with what it sent. |
+| Everything else | Item Rule Setup → **Health Check**. | All green. |
 
 ## Checklist after installing
 
