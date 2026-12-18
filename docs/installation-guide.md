@@ -14,11 +14,13 @@ In short, you will:
 
 - **Editions:** Enterprise, Unlimited, Performance and Developer Edition. Lightning Experience is required.
 - **Who installs:** a System Administrator. After installing, assign yourself the **Item Rule Administrator** permission set (step 2): without it you can't open the Item Rule Setup or change rules, even as System Administrator.
-- **Language:** the package is in English and Spanish. To use Spanish, users set their language to Español; if your org translates its own metadata, keep **Translation Workbench** on (Setup → Translation Language Settings).
+- **Language:** the package is in English and Spanish. To use Spanish:
+  1. In Setup → **Translation Language Settings**, turn on Translation Workbench, then **Add** Spanish (or **Edit** it, if it's already listed) and check **Active**. Without this, the names of fields and screens show in Spanish, but values such as an Item's Status (New, Completed…) stay in English.
+  2. Each user sets their language to **Español** (their settings → Language & Time Zone).
 
 ## 1. Install the package
 
-1. Open the installation link of the latest version: [production or Developer Edition](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000tjfdAAA), or [sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000tjfdAAA). Every version is listed in [Releases](https://github.com/geronimo-olivera/item-rule-system/releases). Log in as a System Administrator of the org.
+1. Open the installation link of the latest version: [production or Developer Edition](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000tkmzAAA), or [sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000tkmzAAA). Every version is listed in [Releases](https://github.com/geronimo-olivera/item-rule-system/releases). Log in as a System Administrator of the org.
 2. Choose **Install for Admins Only**. Access is given later with permission sets, not profiles: even a System Administrator can't use the Item Rule System until you assign them one.
 3. Approve the package and wait for the confirmation email.
 
@@ -134,7 +136,7 @@ Everything above, in one list to tick off. Installing changes nothing in your or
 
 **Last**
 
-- [ ] For Spanish: users set their language to Español, and Translation Workbench is on if your org translates its own metadata.
+- [ ] For Spanish: Translation Workbench is on with Spanish **Active** (Setup → Translation Language Settings), and users set their language to Español.
 - [ ] Item Rule Setup → **Health Check** is all green. It checks most of this list: deliverability, sender address, DKIM, daily job, object settings, Flows and triggers, and Items assigned to users who can't work them.
 
 ## Upgrading

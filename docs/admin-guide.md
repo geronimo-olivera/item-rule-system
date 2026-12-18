@@ -81,7 +81,7 @@ Each criterion compares a field of the record with a value. Operators depend on 
 | Field type | Operators |
 |---|---|
 | Text, email, phone, URL | equals, not equal to, contains, does not contain, starts with, is empty, is not empty |
-| Picklist | equals, not equal to, is one of, is not one of, is empty, is not empty |
+| Picklist | equals, not equal to, is any of, is none of, is empty, is not empty |
 | Multi-select picklist | includes, excludes, equals, is empty, is not empty |
 | Checkbox | equals true or false |
 | Number, currency, percent | equals, not equal to, greater than, greater or equal, less than, less or equal, is empty, is not empty |
@@ -331,6 +331,7 @@ Reminders, overdue notices, escalations and digests need the **daily job** to be
 
 | Symptom | Check |
 |---|---|
+| Users in Spanish see values such as the Status (New, Completed…) in English | In Setup → **Translation Language Settings**, Translation Workbench is on and Spanish is **Active** (see the [Installation Guide](installation-guide.md#before-you-install)). |
 | No Items are created | The Object Setting is Active and its Status is OK; the rule is Active and has criteria; the Trigger Value matches exactly (case included, for a text field); the object has the Flow or the trigger; **Health Check** shows no criteria on fields that no longer exist; **Test Rule** shows the record matches. Records that were already at the value need **Apply To Existing Records**. |
 | The record is checked twice, or saves are slow | The object has both the Flow and a trigger that call the Item Rule System. Keep only one. |
 | A record can't move to another stage | An open Item blocks it: the message names it. Close the Item, or add the stage to the Always Allowed Values of the setting. |

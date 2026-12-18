@@ -8,8 +8,25 @@ All notable changes to the Item Rule System are listed here. The format follows 
 
 Plans, not commitments: what each version contains is final only when it is released.
 
-- **1.2.0 — Item dependencies.** An Item can depend on other Items and wait until they are completed, for example *Send the contract* only after *Legal review*.
-- **1.3.0 — Field conditions.** Rules that keep a record from moving on until its data meets conditions, such as a filled-in field or a related record that exists, without an Item for each one. Based on the [Field Transition Framework](https://github.com/geronimo-olivera/Field-Transition-Framework).
+- **1.3.0 — Item dependencies.** An Item can depend on other Items and wait until they are completed, for example *Send the contract* only after *Legal review*.
+- **1.4.0 — Field conditions.** Rules that keep a record from moving on until its data meets conditions, such as a filled-in field or a related record that exists, without an Item for each one. Based on the [Field Transition Framework](https://github.com/geronimo-olivera/Field-Transition-Framework).
+
+## [1.2.0] - 2026-12-18
+
+Fixes from a full QA of 1.1.0, screen by screen, with every kind of user. Package version Id `04tfj000000tkmzAAA`. Installs over 1.0.0 and 1.1.0 with no extra steps.
+
+### Fixed
+
+- **Comments and Status:** comments typed on an Item and not saved yet are now saved when its Status changes, so the reviewer reads them with the new Status. Before, they were lost.
+- **Spanish:** the Status badge and the read-only Status of the Items component show the Status in the user's language (for example *Rechazado*), not its English name. The **My Items** and **Item Rule Setup** tabs and the **Change Assignment** action are now translated too, and the **Item Rule Logs** tab is *Registros de reglas de ítems* instead of a mix of both languages.
+- **Daily Job:** after **Run Now**, Last Run and Recent Runs show the new run when it ends, without reloading the page.
+- **Object Settings:** a new setting no longer offers objects that already have one, and a setting saved without an object says "Choose the object this setting is for."
+- **Health Check:** the advice to add or fix an object setting names the section by its name, **Object Settings**.
+- **Rule editor:** a user who can't manage rules no longer sees an empty form for a moment before the message saying so.
+
+### Changed
+
+- **Installation Guide:** Spanish needs Spanish **Active** in Translation Workbench, in every org; without it, values such as an Item's Status stay in English.
 
 ## [1.1.0] - 2026-12-18
 

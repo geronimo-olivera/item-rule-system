@@ -19,10 +19,10 @@ It works on any object, standard or custom, with no code. It's a free managed pa
 
 ## Install
 
-Latest version: **1.1.0** ([release notes](CHANGELOG.md)).
+Latest version: **1.2.0** ([release notes](CHANGELOG.md)).
 
-- Production or Developer Edition: [install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000tjfdAAA)
-- Sandbox: [install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000tjfdAAA)
+- Production or Developer Edition: [install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000tkmzAAA)
+- Sandbox: [install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000tkmzAAA)
 
 Then follow the [Installation Guide](docs/installation-guide.md). Every version and its links are in [Releases](../../releases).
 
@@ -30,8 +30,8 @@ Requirements: Enterprise, Unlimited, Performance or Developer Edition, with Ligh
 
 ## What's next
 
-- **1.2.0 — Item dependencies:** an Item can depend on other Items and wait until they're done.
-- **1.3.0 — Field conditions:** keep a record at its step until its data meets conditions, such as a filled-in field or a related record that exists.
+- **1.3.0 — Item dependencies:** an Item can depend on other Items and wait until they're done.
+- **1.4.0 — Field conditions:** keep a record at its step until its data meets conditions, such as a filled-in field or a related record that exists.
 
 Plans, not commitments: see the [release notes](CHANGELOG.md).
 
