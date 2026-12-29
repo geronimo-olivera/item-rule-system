@@ -311,7 +311,7 @@ Reminders, overdue notices, escalations and digests need the **daily job** to be
 | You change a rule | New Items follow the change. Items already created keep their name, assignee, reviewer, due date and document and blocking settings; their notifications, reminders and escalations follow the rule as it is now. |
 | The Object Setting is deactivated | No rule of that object runs, and its Items no longer block. Existing Items stay. |
 | Data is loaded or migrated | Each record is checked as it's saved, 200 at a time with Data Loader. To load Items or rules as they are, use a user with **Item Rule Bypass Validation** for the load only, and pause notifications (Emails and Notifications → Send Notifications off). |
-| Notifications are paused | Nothing is sent. Items are still created and worked. Reminders still due go out at the first daily job after they're back; digests of the paused days aren't sent. |
+| Notifications are paused | Nothing is sent. Items are still created and worked. Reminders still due go out at the first daily job after they're back, and the first daily digest covers the paused days, up to the last 7. The other notifications of those days aren't sent. |
 | A user without an Item Rule permission set | Can save records (their Items are created), but can't see or change Items, even as the record owner. |
 
 ## Item Rule Setup
@@ -322,7 +322,7 @@ Reminders, overdue notices, escalations and digests need the **daily job** to be
 | Defaults | What new rules and new manual Items start with. Existing rules don't change. |
 | Items | Deleting closed Items after some days (off by default; an Item whose record is still at its value is kept), hiding Canceled and Declined Items on the record page, and the "due soon" mark. |
 | Emails and Notifications | Sender address, email template, pausing all notifications or only emails. |
-| Daily Job | Schedule, Run Now, and a summary of the last 7 runs. Only one run goes at a time: while one is going, Run Now asks you to try again in a few minutes. |
+| Daily Job | Schedule, Run Now, the result of the last run and a summary of the last 7. Only one run goes at a time: while one is going, and for a few seconds after it ends, Run Now asks you to try again in a few minutes. |
 | Logs | How long logs are kept (30 days by default) and which levels are saved. |
 | Due Dates | The business hours of business-day due dates. |
 | Mass Actions | See [Working with Items](#working-with-items). |

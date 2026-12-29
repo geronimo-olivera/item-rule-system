@@ -8,6 +8,19 @@ All notable changes to the Item Rule System are listed here. The format follows 
 
 - **Items that can't be updated:** when a record is saved and one of its Items can't be updated (for example, a validation rule of your org rejects it), only that Item is left as it was, with an entry in **Item Rule Logs**. Before, no Item of that save was created or updated.
 - **Daily Digest:** with more than 1,000 people to email in one day, nobody got the digest and the daily job stopped there, without deleting old logs or old closed Items. The digest now reaches any number of people and the daily job goes on.
+- **Daily Job, one run at a time:** a **Run Now** in the instant between two steps of a run could start a second one, and people got the daily digest twice. It now waits until the run ends.
+- **Daily Job, Last Run:** it shows the errors of the whole run, and so does the **Health Check**. Before, both looked only at the reminders, so a failed digest showed no errors. In Spanish, its status is translated.
+- **Daily Job, failed or aborted steps:** a step stopped by a Salesforce limit now leaves an entry in **Item Rule Logs**, and the **Health Check** also warns about a step somebody aborted. When emails are paused, the summary of the run says so.
+- **Notifications of many Items at once:** when about 200 Items or more were created or changed together, their immediate emails could all fail. They are now sent in parts, and any that can't be sent are logged.
+- **Reminders:** an Item that can't be saved no longer gets the same reminder every day.
+- **Daily Digest nobody received:** if no digest email is accepted, for example with email deliverability off, its days go in the next digest.
+- **Reassigning:** **Mass Actions** counts only the Items it really changes and leaves out those closed meanwhile. An Item added by hand for the record owner is refused if that owner can't work Items.
+- **Files:** restoring a file from the Recycle Bin counts it again in its Item, so an Item that needs a document can move on.
+- **Dates:** "due soon", "overdue" and the due date of a new Item follow the time zone of the user. Before, they could be a day off in the evening.
+- **Rule editor:** saving with an error takes you to the first field to fix, removing a criterion no longer leaves broken Custom Conditions, and the Statuses of Notify When are in the user's language.
+- **Mass Actions:** long names no longer make the page wider than the window, and a search by user or queue asks for one.
+- **Record page:** a Canceled or Declined that can't be saved keeps the reason you typed.
+- **Accessibility and Spanish:** screen readers follow the options of the searchable lists, and the marks of the Health Check and the message of a Status change are translated.
 
 ### Planned
 
