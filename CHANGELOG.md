@@ -7,6 +7,7 @@ All notable changes to the Item Rule System are listed here. The format follows 
 ### Fixed
 
 - **Items that can't be updated:** when a record is saved and one of its Items can't be updated (for example, a validation rule of your org rejects it), only that Item is left as it was, with an entry in **Item Rule Logs**. Before, no Item of that save was created or updated.
+- **Daily Digest:** with more than 1,000 people to email in one day, nobody got the digest and the daily job stopped there, without deleting old logs or old closed Items. The digest now reaches any number of people and the daily job goes on.
 
 ### Planned
 
