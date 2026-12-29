@@ -298,6 +298,7 @@ Reminders, overdue notices, escalations and digests need the **daily job** to be
 | The record moves on while its Items are open | Allowed, unless an open Item **Blocks Stage Change**. Then it fails with a message naming the Items, except to an Always Allowed Value. |
 | The record no longer meets the criteria (a field changed) | The Item is flagged **Criteria No Longer Met** and never deleted. It stops blocking the stage. The flag clears if the record matches again. Review them in the **Items To Review** list view. |
 | The record changes owner | Its Items get the new owner, and open Items assigned to the record owner move to the new owner. Items assigned to a user or a queue keep their assignee. |
+| One of its Items can't be created or updated, for example because a validation rule of your org rejects it | The record and its other Items are saved. That Item stays as it was, or isn't created, and **Item Rule Logs** says why. Fix the cause and save the record again. |
 | The record's date used by the due date changes | Open Items of that rule get the new due date, and their reminders are sent again. |
 | The record is deleted | Its Items stay, with the record's name; the lookup to it, if any, is cleared. Delete them from the Items tab if you don't need them. |
 | The record is owned by a queue | Items assigned to the record owner go to that queue, if it supports Item. |
@@ -343,4 +344,5 @@ Reminders, overdue notices, escalations and digests need the **daily job** to be
 | Overdue Items of a queue are never escalated | The rule escalates to the **Manager of the Assignee**, and a queue has no manager (the rule editor warns about it). Escalate to a user or a queue instead. |
 | Overdue Items of a user are never escalated | The user has no manager in their user record, or the manager is inactive. |
 | A very large Apex update fails with a CPU limit | One Apex `update` of more than about 2,000 records that enter a value with several rules can reach the 10-second CPU limit. Split it, or load with Data Loader, which saves 200 records at a time. |
+| An Item didn't get the record's new owner or due date, or its **Criteria No Longer Met** is out of date | Open **Item Rule Logs**: the log of that Item says why it couldn't be saved. Fix the cause and save the record again. |
 | An error message with a reference | Open **Item Rule Logs** and search the reference: the log has the details. |

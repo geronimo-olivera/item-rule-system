@@ -4,6 +4,10 @@ All notable changes to the Item Rule System are listed here. The format follows 
 
 ## [Unreleased]
 
+### Fixed
+
+- **Items that can't be updated:** when a record is saved and one of its Items can't be updated (for example, a validation rule of your org rejects it), only that Item is left as it was, with an entry in **Item Rule Logs**. Before, no Item of that save was created or updated.
+
 ### Planned
 
 Plans, not commitments: what each version contains is final only when it is released.
