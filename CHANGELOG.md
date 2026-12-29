@@ -13,8 +13,8 @@ All notable changes to the Item Rule System are listed here. The format follows 
 
 Plans, not commitments: what each version contains is final only when it is released.
 
-- **1.3.0 — Item dependencies.** An Item can depend on other Items and wait until they are completed, for example *Send the contract* only after *Legal review*.
-- **1.4.0 — Field conditions.** Rules that keep a record from moving on until its data meets conditions, such as a filled-in field or a related record that exists, without an Item for each one. Based on the [Field Transition Framework](https://github.com/geronimo-olivera/Field-Transition-Framework).
+- **1.4.0 — Item dependencies.** An Item can depend on other Items and wait until they are completed, for example *Send the contract* only after *Legal review*.
+- **1.5.0 — Field conditions.** Rules that keep a record from moving on until its data meets conditions, such as a filled-in field or a related record that exists, without an Item for each one. Based on the [Field Transition Framework](https://github.com/geronimo-olivera/Field-Transition-Framework).
 
 ## [1.2.0] - 2026-12-18
 

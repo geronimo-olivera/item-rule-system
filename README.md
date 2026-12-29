@@ -30,8 +30,8 @@ Requirements: Enterprise, Unlimited, Performance or Developer Edition, with Ligh
 
 ## What's next
 
-- **1.3.0 — Item dependencies:** an Item can depend on other Items and wait until they're done.
-- **1.4.0 — Field conditions:** keep a record at its step until its data meets conditions, such as a filled-in field or a related record that exists.
+- **1.4.0 — Item dependencies:** an Item can depend on other Items and wait until they're done.
+- **1.5.0 — Field conditions:** keep a record at its step until its data meets conditions, such as a filled-in field or a related record that exists.
 
 Plans, not commitments: see the [release notes](CHANGELOG.md).
 
