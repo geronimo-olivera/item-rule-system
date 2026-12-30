@@ -11,6 +11,7 @@ It works on any object, standard or custom, with no code. It's a free managed pa
 - **Rules without code.** Choose the object, the field and value that start the rule, the criteria (combined with AND, OR, NOT), and the Item to create. **Test Rule** shows which records match before you save.
 - **Assignment and review.** Items go to the record owner, a user or a queue, with an optional reviewer who approves them. Nobody approves their own work.
 - **Stage blocking.** Open Items can keep a record from moving on, with values that are always allowed (such as *Closed Lost*).
+- **Exclusions.** A checkbox of your own on each object keeps the records you choose without Items.
 - **Due dates.** From when the Item is created or from a date of the record, in calendar or business days.
 - **Notifications.** Email and Salesforce notifications, reminders, overdue notices, escalations and a daily digest.
 - **For the people doing the work.** A **My Items** tab, the Items of each record on its page, required documents and comments.

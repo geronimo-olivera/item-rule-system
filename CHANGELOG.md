@@ -4,6 +4,10 @@ All notable changes to the Item Rule System are listed here. The format follows 
 
 ## [Unreleased]
 
+### Added
+
+- **Exclude records from the rules:** each Object Setting has a new optional **Exclusion Field**, a checkbox of your object that you choose once. While it is checked on a record, no rule creates Items for it, and the Items it already has from rules no longer keep it in its stage. Clear it and the rules apply again. Settings without an Exclusion Field work as before.
+
 ### Fixed
 
 - **Items that can't be updated:** when a record is saved and one of its Items can't be updated (for example, a validation rule of your org rejects it), only that Item is left as it was, with an entry in **Item Rule Logs**. Before, no Item of that save was created or updated.

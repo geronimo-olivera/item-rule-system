@@ -54,9 +54,22 @@ Item Rule Setup → **Object Settings**.
 | Item Lookup Field | Optional lookup on Item to this object, so its records can show an Items related list. |
 | Evaluate On Insert | Also create Items when a record is created already at a Trigger Value. |
 | Always Allowed Values | Values a record can always move to, even with Items that block it (for example *Closed Lost*), separated by `;`. |
+| Exclusion Field | Optional checkbox of the object. No rule creates Items for the records that have it checked. See [Excluding records](#excluding-records). |
 | Active | Turns all the rules of the object on or off. |
 
 The **Status** column warns when a setting no longer matches the object, for example because its field was deleted.
+
+### Excluding records
+
+To keep some records without Items, for example an internal Account:
+
+1. In Setup → Object Manager, create a **Checkbox** field on the object, with any name, for example *No Items*, and add it to the page layout.
+2. In **Object Settings**, edit the object and choose that checkbox as its **Exclusion Field**. You do this once per object: it applies to all its rules, also those you create later.
+3. Check it on the records to exclude, by hand, with a Flow or with a data load.
+
+While it is checked, no rule creates Items for the record. The Items it already has at its current step stay, flagged **Criteria No Longer Met**, and stop blocking the stage; cancel them if nobody should work them, because their reminders continue. You can still add Items by hand with **New Item**, and those do block if you say so. When you clear the checkbox, the rules are checked again.
+
+Anyone who can edit the checkbox can skip a blocked stage, so give edit access to it only to the people who may decide that.
 
 Besides the setting, each object needs its Flow or trigger, and the **Item Rule Items** component on its record page: see step 4 of the [Installation Guide](installation-guide.md#4-set-up-your-first-object).
 
@@ -297,6 +310,7 @@ Reminders, overdue notices, escalations and digests need the **daily job** to be
 | The record leaves the value and comes back | No second Item. The existing one stays as it is. |
 | The record moves on while its Items are open | Allowed, unless an open Item **Blocks Stage Change**. Then it fails with a message naming the Items, except to an Always Allowed Value. |
 | The record no longer meets the criteria (a field changed) | The Item is flagged **Criteria No Longer Met** and never deleted. It stops blocking the stage. The flag clears if the record matches again. Review them in the **Items To Review** list view. |
+| The record is excluded (its Exclusion Field is checked) | No rule creates Items for it. Its Items from rules at that step are flagged **Criteria No Longer Met** and no longer block the stage. Clearing the checkbox applies the rules again. |
 | The record changes owner | Its Items get the new owner, and open Items assigned to the record owner move to the new owner. Items assigned to a user or a queue keep their assignee. |
 | One of its Items can't be created or updated, for example because a validation rule of your org rejects it | The record and its other Items are saved. That Item stays as it was, or isn't created, and **Item Rule Logs** says why. Fix the cause and save the record again. |
 | The record's date used by the due date changes | Open Items of that rule get the new due date, and their reminders are sent again. |
@@ -333,7 +347,7 @@ Reminders, overdue notices, escalations and digests need the **daily job** to be
 | Symptom | Check |
 |---|---|
 | Users in Spanish see values such as the Status (New, Completed…) in English | In Setup → **Translation Language Settings**, Translation Workbench is on and Spanish is **Active** (see the [Installation Guide](installation-guide.md#before-you-install)). |
-| No Items are created | The Object Setting is Active and its Status is OK; the rule is Active and has criteria; the Trigger Value matches exactly (case included, for a text field); the object has the Flow or the trigger; **Health Check** shows no criteria on fields that no longer exist; **Test Rule** shows the record matches. Records that were already at the value need **Apply To Existing Records**. |
+| No Items are created | The Object Setting is Active and its Status is OK; the rule is Active and has criteria; the Trigger Value matches exactly (case included, for a text field); the object has the Flow or the trigger; **Health Check** shows no criteria on fields that no longer exist; **Test Rule** shows the record matches; the record doesn't have the object's Exclusion Field checked. Records that were already at the value need **Apply To Existing Records**. |
 | The record is checked twice, or saves are slow | The object has both the Flow and a trigger that call the Item Rule System. Keep only one. |
 | A record can't move to another stage | An open Item blocks it: the message names it. Close the Item, or add the stage to the Always Allowed Values of the setting. |
 | Emails don't arrive | Health Check: deliverability, Org-Wide Email Address, verified domain, DKIM. The sender must be verified too, or its emails are lost without any error (see the [Installation Guide](installation-guide.md#3-item-rule-setup)). Setup → **Email Log Files** shows what happened: an email that isn't listed never left Salesforce, usually because of an unverified sender. For the others it shows what each receiver answered: Gmail and Outlook reject mail without DKIM (for example `550-5.7.30 ... DKIM authentication didn't pass`). Salesforce notifications (the bell) work regardless. |
