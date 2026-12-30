@@ -43,7 +43,10 @@ Integration users and data loads that change Items need **Item Rule Administrato
 Open the **Item Rule System** app → **Item Rule Setup**.
 
 1. **Emails and Notifications**
-   - Choose an **Org-Wide Email Address** (a shared sender address set up in Setup → Organization-Wide Addresses, such as *salesforce@yourcompany.com*) on a domain you verified. Without one, emails come from the user who makes the change and may never be delivered.
+   - Choose an **Org-Wide Email Address** (a shared sender address set up in Setup → Organization-Wide Addresses, such as *salesforce@yourcompany.com*) on a domain you verified.
+   - **Verify the address too:** Salesforce sends it an email with a link, and someone who can read that mailbox has to open it. In Setup → Organization-Wide Addresses its status must not be *Verification Request Sent*, and Item Rule Setup shows *(not verified)* next to it until then.
+   - Without an Org-Wide Email Address, emails come from the user who makes the change, and that user's own email must be verified (Setup → Users → the user: **[Verify]** next to the email means it isn't).
+   - **An email from a sender that isn't verified is lost without any error:** Salesforce accepts it and never sends it, so neither the Item Rule Logs nor the daily job show a problem.
    - In Setup → DKIM Keys, create and activate a DKIM key for that domain. DKIM is a signature that proves the emails really come from your company, so they don't go to spam.
 2. **Daily Job:** choose the hour and click **Schedule**. Once a day it sends reminders, overdue notices, escalations and the daily digest, and deletes old logs. Nothing of that is sent until it is scheduled. Schedule it as a user that stays active: the job runs as that user.
 3. **Due Dates:** if any rule counts business days, choose business hours that are closed on weekends.
@@ -121,7 +124,9 @@ Everything above, in one list to tick off. Installing changes nothing in your or
 
 - [ ] Setup → Deliverability: **Access level** set to **All email**.
 - [ ] An **Org-Wide Email Address** on a verified domain, chosen in Item Rule Setup → Emails and Notifications.
+- [ ] That address is verified: someone opened the link Salesforce sent to it.
 - [ ] A DKIM key active for that domain.
+- [ ] A test email arrived: assign an Item to a colleague, with a rule that sends emails right away.
 
 **Daily job**
 
